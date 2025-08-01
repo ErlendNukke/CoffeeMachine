@@ -1,0 +1,53 @@
+{
+  "name": "coffee-machine-optimized",
+  "version": "1.0.0",
+  "description": "Performance-optimized Coffee Machine application with multiple optimization strategies",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "start:optimized": "node main-optimized.js",
+    "start:minified": "node main-minified.js",
+    "start:io-optimized": "node main-io-optimized.js",
+    "benchmark": "node performance-benchmark.js",
+    "build": "webpack",
+    "build:analyze": "webpack --analyze",
+    "size-analysis": "du -b *.js | sort -n",
+    "test:performance": "npm run benchmark && npm run size-analysis",
+    "clean": "rm -rf dist/ *.log performance-report.md"
+  },
+  "keywords": [
+    "coffee-machine",
+    "performance",
+    "optimization",
+    "javascript",
+    "node.js"
+  ],
+  "author": "Performance Optimization Team",
+  "license": "MIT",
+  "dependencies": {
+    "sync-input": "https://github.com/hyperskill/sync-input/archive/release.tar.gz"
+  },
+  "devDependencies": {
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0",
+    "terser-webpack-plugin": "^5.3.0",
+    "babel-loader": "^9.1.0",
+    "@babel/core": "^7.22.0",
+    "@babel/preset-env": "^7.22.0",
+    "@babel/plugin-transform-runtime": "^7.22.0",
+    "webpack-bundle-analyzer": "^4.9.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "performance": {
+    "baseline": {
+      "fileSize": 2951,
+      "loadTime": 0.170
+    },
+    "targets": {
+      "bundleSize": "< 2000 bytes",
+      "loadTime": "< 0.100 ms"
+    }
+  }
+}
